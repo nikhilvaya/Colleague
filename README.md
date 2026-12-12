@@ -1,21 +1,28 @@
-# Colleague - Tomato-Themed Romantic Apology React Web Application 🍅❤️
+# Happy Birthday My Tomato 🍅🎂
 
-An interactive, animated tomato-themed apology website built with React, Vite, Framer Motion, Tailwind CSS, Canvas particle animations, and EmailJS.
+A birthday celebration website built for **My Tomato / Gatudi / Boss Girl / Sona Ni Khan**.
 
-## Features
-- 🍅 **Tomato Floating Animation**: HTML5 Canvas floating particle effects & cute tomato mascot.
-- ❤️ **Apology & Acceptance**: Dual initial apology acceptance buttons.
-- 📜 **10 Reasons Deck**: Interactive step-by-step reason card deck with progress tracking.
-- 📧 **EmailJS Integration**: Real-time email notifications for website opening, initial acceptance, reason viewing, and final acceptance.
-- 🥺 **"Pls Ek Chance De" Final Proposal**: Dual final acceptance options with celebratory confetti.
+## Adding Your Edited Birthday Videos Permanently
 
-## EmailJS Setup
-- Service ID: `service_3m6k6he`
-- Template ID: `template_tb7hcg6`
-- Public Key: `vBfjc7u7JsnE7c6JQ`
+1. Place your edited video files (`.mp4`, `.mov`, or `.webm`) inside `public/videos/`, for example:
+   - `public/videos/birthday-edit-1.mp4`
+2. Open `src/data/birthdayData.js` and add each video to `PRELOADED_VIDEOS`:
+   ```js
+   export const PRELOADED_VIDEOS = [
+     {
+       id: 'edit-1',
+       title: 'My Tomato Birthday Edit 🍅✨',
+       caption: 'Made with all our favorite moments & love',
+       tag: 'Main Birthday Edit',
+       src: '/videos/birthday-edit-1.mp4',
+     },
+   ];
+   ```
+3. You can also preview videos directly in the browser using the **Attach Edited Video** button in the **Our Birthday Reels & Edits** section.
 
-## Local Setup
-```bash
-npm install
-npm run dev
-```
+## Scripts
+
+- `npm run dev` — start local dev server
+- `npm run build` — build for production (`dist/`)
+- `npm run lint` — run ESLint
+

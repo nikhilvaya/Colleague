@@ -1,48 +1,46 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
-export const TomatoCanvas = () => {
+export function CelebrationCanvas() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    if (!ctx) return;
 
-    const resizeCanvas = () => {
+    let animationFrameId;
+    const symbols = ['🍅', '✨', '💖', '🎂', '👑', '🤍', '🌸'];
+
+    const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     };
 
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    resize();
+    window.addEventListener('resize', resize);
 
-    // Particle system
-    const items = ['🍅', '❤️', '💖', '🍅', '✨', '☕', '🤍'];
-    const particleCount = Math.min(Math.floor(window.innerWidth / 35), 35);
-
-    const particles = Array.from({ length: particleCount }, () => ({
+    const count = Math.min(Math.floor(window.innerWidth / 42), 28);
+    const particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      size: Math.random() * 20 + 16,
-      symbol: items[Math.floor(Math.random() * items.length)],
-      speedY: -(Math.random() * 0.8 + 0.3),
-      speedX: (Math.random() - 0.5) * 0.4,
+      size: Math.random() * 14 + 14,
+      symbol: symbols[Math.floor(Math.random() * symbols.length)],
+      speedY: -(Math.random() * 0.55 + 0.25),
+      speedX: (Math.random() - 0.5) * 0.35,
       rotation: Math.random() * Math.PI * 2,
-      rotationSpeed: (Math.random() - 0.5) * 0.02,
-      opacity: Math.random() * 0.6 + 0.25,
-      pulse: Math.random() * 0.05
+      rotationSpeed: (Math.random() - 0.5) * 0.015,
+      opacity: Math.random() * 0.45 + 0.18,
     }));
 
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      particles.forEach((p) => {
+      for (const p of particles) {
         p.y += p.speedY;
         p.x += p.speedX;
         p.rotation += p.rotationSpeed;
 
-        // Reset if floating off top screen
         if (p.y < -40) {
           p.y = canvas.height + 40;
           p.x = Math.random() * canvas.width;
@@ -57,7 +55,7 @@ export const TomatoCanvas = () => {
         ctx.textBaseline = 'middle';
         ctx.fillText(p.symbol, 0, 0);
         ctx.restore();
-      });
+      }
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -65,7 +63,7 @@ export const TomatoCanvas = () => {
     render();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', resize);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
@@ -73,8 +71,10 @@ export const TomatoCanvas = () => {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="fixed inset-0 pointer-events-none z-0"
-      style={{ opacity: 0.85 }}
+      style={{ opacity: 0.78 }}
     />
   );
-};
+}
+

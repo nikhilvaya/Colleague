@@ -1,51 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Header } from './components/Header';
-import { TomatoCanvas } from './components/TomatoCanvas';
-import { Step1Apology } from './components/Step1Apology';
-import { Step2Reasons } from './components/Step2Reasons';
-import { Step3FinalChance } from './components/Step3FinalChance';
-import { sendWebsiteOpenedNotification } from './services/emailService';
+import { CelebrationCanvas } from './components/CelebrationCanvas';
+import { Navbar } from './components/Navbar';
+import { HeroSection } from './components/HeroSection';
+import { NicknamesSection } from './components/NicknamesSection';
+import { LooksTrioSection } from './components/LooksTrioSection';
+import { HeartChaptersSection } from './components/HeartChaptersSection';
+import { VietnamHoardingsSection } from './components/VietnamHoardingsSection';
+import { VideoTributeSection } from './components/VideoTributeSection';
 
 export function App() {
-  const [step, setStep] = useState(1);
-
-  // EmailJS Trigger 1: Send notification when user opens website
-  useEffect(() => {
-    sendWebsiteOpenedNotification();
-  }, []);
-
   return (
-    <div className="min-h-screen relative flex flex-col justify-between overflow-x-hidden selection:bg-red-500 selection:text-white">
-      {/* Dynamic Animated Tomato & Heart Background */}
-      <TomatoCanvas />
+    <div className="min-h-screen relative flex flex-col selection:bg-tomato-500 selection:text-white">
+      <CelebrationCanvas />
+      <Navbar />
 
-      {/* Header */}
-      <Header />
-
-      {/* Main Content Area */}
-      <main className="flex-1 flex items-center justify-center pt-20 pb-12">
-        <AnimatePresence mode="wait">
-          {step === 1 && (
-            <Step1Apology key="step1" onNext={() => setStep(2)} />
-          )}
-
-          {step === 2 && (
-            <Step2Reasons key="step2" onNext={() => setStep(3)} />
-          )}
-
-          {step === 3 && (
-            <Step3FinalChance key="step3" onRestart={() => setStep(2)} />
-          )}
-        </AnimatePresence>
+      <main className="flex-1">
+        <HeroSection />
+        <NicknamesSection />
+        <LooksTrioSection />
+        <HeartChaptersSection />
+        <VietnamHoardingsSection />
+        <VideoTributeSection />
       </main>
 
-      {/* Footer Branding */}
-      <footer className="relative z-10 text-center py-4 text-xs text-pink-300/60 font-medium">
-        Made with endless love & 🍅 for my universe
+      <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center">
+        <p className="font-serif-accent italic text-base text-champagne-200 mb-1">
+          Happy Birthday, My Tomato • Gatudi • Sona Ni Khan 🍅👑
+        </p>
+        <p className="text-xs text-pink-200/60">
+          Ghar banava mate bani cho, ghar kaam mate nai • U R My{' '}
+          <strong className="font-extrabold tracking-wide text-champagne-200">
+            EXTRA
+          </strong>{' '}
+          💖
+        </p>
       </footer>
     </div>
   );
 }
 
 export default App;
+
