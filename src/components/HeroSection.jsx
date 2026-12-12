@@ -267,7 +267,7 @@ export function HeroSection() {
         >
           Happy Birthday,{' '}
           <span className="bg-gradient-to-r from-tomato-300 via-champagne-200 to-tomato-400 bg-clip-text text-transparent anim-gradient-shimmer">
-            My Tomato
+            Neha
           </span>{' '}
           <motion.span
             animate={{ y: [0, -8, 0], rotate: [-6, 8, -6] }}

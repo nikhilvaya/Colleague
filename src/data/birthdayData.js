@@ -83,7 +83,7 @@ export const STYLE_SHADES = [
     emoji: '🤍',
     vibeTag: 'Minimal • Graceful • Effortless',
     description:
-      'Classy to badha ma lagas... u stand out among all... I like this... i want my wife like this... other girls lookup to 🤍✨',
+      'Classy to badha ma lagas... u stand out among all... I like this... i want my wife like this... other girls lookup to u 🤍✨',
     gradient: 'from-stone-300/15 via-amber-300/10 to-slate-900/75',
     ringClass: 'border-champagne-200/30 hover:border-champagne-200/70',
     badgeClass: 'bg-white/10 text-champagne-200 border-champagne-200/30',
@@ -106,7 +106,7 @@ export const STYLE_SHADES = [
     emoji: '🔥',
     vibeTag: 'Bold • Magnetic • Unfair',
     description:
-      'Control n thai mara thi... literally. Black ma to just u look so tempting... control n thatu sache mara thi tyare 🖤🔥',
+      'Control n thai mara thi... literally. Black ma to just u look so tempting... control nai thatu sache mara thi tyare 🖤🔥',
     gradient: 'from-zinc-700/35 via-red-600/25 to-black/85',
     ringClass: 'border-red-400/40 hover:border-red-400/80',
     badgeClass: 'bg-red-500/20 text-red-200 border-red-400/40',

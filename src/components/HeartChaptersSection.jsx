@@ -72,7 +72,7 @@ export function HeartChaptersSection() {
             Sona Ni Khan &amp; My Forever Home 👑🏡
           </h2>
           <p className="text-pink-100/75 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
-            Three truths about what you mean to me — today on your birthday, and every day after.
+            Truths about what you mean to me — today on your birthday, and every day after.
           </p>
         </div>
 
