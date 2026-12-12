@@ -1,19 +1,20 @@
 export const CELEBRATION_NAV = [
   { id: 'hero', label: 'Birthday Wish', emoji: '🎂' },
-  { id: 'nicknames', label: 'Tomato & Gatudi', emoji: '🍅' },
-  { id: 'looks', label: 'Her 3 Vibes', emoji: '🖤' },
+  { id: 'nicknames', label: 'Gatudii', emoji: '🥹' },
+  { id: 'looks', label: 'Her Shades', emoji: '✨' },
   { id: 'heart', label: 'Sona Ni Khan', emoji: '👑' },
-  { id: 'vietnam', label: 'World Billboards', emoji: '🌍' },
+  { id: 'vietnam', label: 'Heroine Crush', emoji: '🌍' },
   { id: 'nehu-cutu', label: 'Nehu Cutu', emoji: '🥰' },
-  { id: 'videos', label: 'All 7 Reels', emoji: '🎬' },
+  { id: 'videos', label: 'Some Shayri', emoji: '🤍' },
+  { id: 'nehu-ghelo', label: 'Nehu Ghelo', emoji: '❤️' },
 ];
 
 export const GATUDI_SQUISH_REACTIONS = [
-  'Squishy Tomato alert! 🍅🥹',
-  '10/10 certified Gatudi cheeks! 🤏💖',
+  'Squishy Gatudii alert! 🤏🥹',
+  '10/10 certified Gatudii cheeks! 🤏💖',
   'Softest, cutest cheeks in the universe ✨',
   'Warning: Excessive cheek-squishing causes instant smiles 😊',
-  'Gatudi level: Officially irresistible 🍓💕',
+  'Gatudii level: Officially irresistible 🍓💕',
   'One more squish for birthday good luck! 🎂💫',
 ];
 
@@ -21,94 +22,171 @@ export const NICKNAME_VIDEOS = [
   {
     id: 'always-on-my-mind',
     title: 'Always On My Mind 💭❤️',
-    tag: 'For My Tomato • 01',
+    tag: 'For My Gatudii',
     caption: 'How can I love another person when you are always on my mind?',
-    description:
-      'No matter how busy the day gets or where I am, my mind always finds its way back to you. One look at this smile of yours and every single distraction disappears — because my Tomato lives rent-free in my heart.',
+    subCaption: 'Howwwwwwwwww? U r the person who taught me what love is 💖',
     src: '/videos/always-on-my-mind.mp4',
-  },
-  {
-    id: 'garba-night-saree',
-    title: 'Sahiyar Club Garba Night 💃✨',
-    tag: 'Favorite Memory • 02',
-    caption: 'Watching my Tomato glow in her teal saree on Garba night.',
-    description:
-      'Out of hundreds of people dancing under the Navratri lights, my eyes only searched for one person — you in that gorgeous teal saree. That night, that vibe, and seeing you enjoy yourself so freely is a memory I will always treasure.',
-    src: '/videos/garba-night-saree.mp4',
   },
 ];
 
-export const STYLE_TRIO = [
+export const STYLE_SHADES = [
   {
-    id: 'boss-girl',
-    badge: 'Office Formals',
-    title: 'Boss Girl',
-    subtitle: 'When she walks in wearing office formals',
-    emoji: '💼',
-    vibeTag: 'Power • Grace • Unstoppable',
-    description:
-      'Crisp formals, confident steps, sharp focus — the moment you step into office wear, you turn into total Boss Girl energy. Effortlessly commanding the room while still having my whole heart.',
-    accentQuote: 'Looking like she runs the boardroom and my entire universe.',
-    gradient: 'from-amber-400/20 via-rose-500/10 to-slate-900/60',
-    ringClass: 'border-champagne-300/35 hover:border-champagne-300/70',
-    badgeClass: 'bg-champagne-400/15 text-champagne-200 border-champagne-300/30',
-    glowColor: 'rgba(245, 210, 147, 0.22)',
-    video: {
-      id: 'everybody-falling-in-love',
-      title: 'Ladies & Gentlemen… Falling In Love ✨',
-      tag: 'Boss Girl Edit',
-      caption: 'That confident smile everyone falls in love with.',
-      description:
-        'When you walk in with that calm confidence and glowing smile, it really feels like the whole room pauses. Sharp, graceful, and completely unforgettable — my Boss Girl.',
-      src: '/videos/everybody-falling-in-love.mp4',
-    },
-  },
-  {
-    id: 'cute-tshirt',
-    badge: 'Casual T-Shirt',
-    title: 'Beautiful & Cute',
-    subtitle: 'When she is just chilling in a t-shirt',
-    emoji: '👕',
-    vibeTag: 'Soft • Pure • Heart-Melting',
-    description:
-      'No heavy styling needed — just you in a simple t-shirt with that innocent smile and Gatudi cheeks. Somehow you look the most beautiful and painfully cute when you are just being your effortless self.',
-    accentQuote: 'Just a t-shirt, messy charm, and the prettiest smile ever.',
-    gradient: 'from-pink-400/20 via-rose-400/15 to-velvet-900/70',
-    ringClass: 'border-pink-300/30 hover:border-pink-300/70',
-    badgeClass: 'bg-pink-400/15 text-pink-200 border-pink-300/30',
-    glowColor: 'rgba(255, 133, 152, 0.24)',
+    id: 'beautiful',
+    badge: 'Shade 01',
+    title: 'Beautiful',
+    subtitle: '1 day effortlessly beautiful',
+    emoji: '✨',
+    vibeTag: 'Radiant • Pure • Timeless',
+    description: 'Red top is just 🤌',
+    gradient: 'from-rose-400/20 via-pink-500/15 to-velvet-900/75',
+    ringClass: 'border-pink-300/35 hover:border-pink-300/75',
+    badgeClass: 'bg-pink-400/15 text-pink-200 border-pink-300/35',
+    glowColor: 'rgba(255, 133, 152, 0.25)',
     video: {
       id: 'you-are-very-beautiful',
       title: 'You Are Very Beautiful, Neha ❤️',
-      tag: 'Pure & Cute Edit',
+      tag: 'Beautiful Shade',
       caption: 'That effortless smile that steals my heart every single time.',
       description:
-        'You don’t need a single filter or fancy occasion to look breathtaking. This edit says the simplest truth out loud — you are genuinely beautiful, inside and out, and I love you, Neha.',
+        'You don’t need a single filter or fancy occasion to look breathtaking. This edit says the simplest truth out loud — you are genuinely beautiful, inside and out.',
       src: '/videos/you-are-very-beautiful.mp4',
     },
   },
   {
-    id: 'full-black',
-    badge: 'All-Black Fit',
-    title: 'Hot in Full Black',
-    subtitle: 'When she steps out in full black',
-    emoji: '🖤',
-    vibeTag: 'Stunning • Bold • Breath-Taking',
+    id: 'cute',
+    badge: 'Shade 02',
+    title: 'Cute',
+    subtitle: '1 day painfully cute',
+    emoji: '🥹',
+    vibeTag: 'Soft • Adorable • Heart-Melting',
     description:
-      'Full black on you is genuinely unfair. Every time you wear all-black, time slows down a little — bold, magnetic, dangerously hot, and impossible to take my eyes off.',
-    accentQuote: 'Full black + your aura = absolute showstopper.',
-    gradient: 'from-zinc-700/35 via-red-600/20 to-black/85',
-    ringClass: 'border-red-400/35 hover:border-red-400/75',
-    badgeClass: 'bg-red-500/15 text-red-200 border-red-400/35',
-    glowColor: 'rgba(255, 59, 92, 0.28)',
+      'Tshirt ma cute lag bovv gattu. Full sleeves nu peryu hoi to aam just khai javv avu j mann thai 🥹🤏',
+    gradient: 'from-pink-400/20 via-tomato-400/15 to-velvet-900/75',
+    ringClass: 'border-tomato-300/35 hover:border-tomato-300/75',
+    badgeClass: 'bg-tomato-400/15 text-tomato-100 border-tomato-300/35',
+    glowColor: 'rgba(255, 92, 119, 0.24)',
+    video: {
+      id: 'always-on-my-mind',
+      title: 'Always On My Mind 💭❤️',
+      tag: 'Cute Shade',
+      caption: 'How can I love another person when you are always on my mind?',
+      description:
+        'One look at this adorable smile of yours and every single distraction disappears — my cutest human living rent-free in my heart.',
+      src: '/videos/always-on-my-mind.mp4',
+    },
+  },
+  {
+    id: 'simple-classy',
+    badge: 'Shade 03',
+    title: 'Simple & Classy',
+    subtitle: '1 day simple and classy',
+    emoji: '🤍',
+    vibeTag: 'Minimal • Graceful • Effortless',
+    description:
+      'Classy to badha ma lagas... u stand out among all... I like this... i want my wife like this... other girls lookup to 🤍✨',
+    gradient: 'from-stone-300/15 via-amber-300/10 to-slate-900/75',
+    ringClass: 'border-champagne-200/30 hover:border-champagne-200/70',
+    badgeClass: 'bg-white/10 text-champagne-200 border-champagne-200/30',
+    glowColor: 'rgba(250, 232, 200, 0.2)',
+    video: {
+      id: 'nikhil-neha-shayari',
+      title: 'Nikhil & Neha — Sweetest Keepsake 🥹🤍',
+      tag: 'Simple & Classy',
+      caption: 'Chai mein patti nahi toh peene ka kya maza, saath mein Nikhil nahi toh Neha ko jeene ka kya maza.',
+      description:
+        'Pure, timeless, and effortlessly classy — a real moment that feels warm and special every single time I watch it.',
+      src: '/videos/nikhil-neha-shayari.mp4',
+    },
+  },
+  {
+    id: 'hot-sexy',
+    badge: 'Shade 04',
+    title: 'Hot & Sexy',
+    subtitle: '1 day dangerously hot & sexy',
+    emoji: '🔥',
+    vibeTag: 'Bold • Magnetic • Unfair',
+    description:
+      'Control n thai mara thi... literally. Black ma to just u look so tempting... control n thatu sache mara thi tyare 🖤🔥',
+    gradient: 'from-zinc-700/35 via-red-600/25 to-black/85',
+    ringClass: 'border-red-400/40 hover:border-red-400/80',
+    badgeClass: 'bg-red-500/20 text-red-200 border-red-400/40',
+    glowColor: 'rgba(255, 59, 92, 0.3)',
     video: {
       id: 'black-saree-smile',
       title: 'Whose Smile Is That? (Full Black Saree) 🖤🔥',
-      tag: 'Full Black Stunner',
+      tag: 'Hot & Sexy Shade',
       caption: 'Little by little it became something extra special — hot & mesmerizing in full black.',
       description:
-        'That black shimmering saree, the mehndi on your hands, the tiny bindi, and that shy smile — honestly unfair levels of gorgeous. Just like the song says, little by little you became my extra everything.',
+        'That black shimmering saree, the mehndi on your hands, the tiny bindi, and that shy smile — honestly unfair levels of gorgeous.',
       src: '/videos/black-saree-smile.mp4',
+    },
+  },
+  {
+    id: 'boss-lady',
+    badge: 'Shade 05',
+    title: 'Boss Lady',
+    subtitle: '1 day total boss lady energy',
+    emoji: '💼',
+    vibeTag: 'Power • Confident • Unstoppable',
+    description: 'Formals ma to CEO j lag company ni... 💼✨',
+    gradient: 'from-amber-400/20 via-rose-500/10 to-slate-900/70',
+    ringClass: 'border-champagne-300/35 hover:border-champagne-300/75',
+    badgeClass: 'bg-champagne-400/15 text-champagne-200 border-champagne-300/35',
+    glowColor: 'rgba(245, 210, 147, 0.24)',
+    video: {
+      id: 'everybody-falling-in-love',
+      title: 'Ladies & Gentlemen… Falling In Love ✨',
+      tag: 'Boss Lady Shade',
+      caption: 'That confident smile everyone falls in love with.',
+      description:
+        'When you walk in with that calm confidence and glowing smile, it really feels like the whole room pauses — my unstoppable Boss Lady.',
+      src: '/videos/everybody-falling-in-love.mp4',
+    },
+  },
+  {
+    id: 'elegant',
+    badge: 'Shade 06',
+    title: 'Elegant',
+    subtitle: '1 day pure royal elegance',
+    emoji: '👑',
+    vibeTag: 'Poised • Royal • Breathtaking',
+    description:
+      'Whatsapp profile ma su lagas... ghani vaar ee j joye rakhto hov... taro reply n ave tya sudhi... and and and.... oli navratri ma su lagti hti Sahiyar ma... uffffffff... that kandoro... cant keep my eyes off it! ✨👑',
+    gradient: 'from-teal-400/15 via-champagne-400/15 to-velvet-900/80',
+    ringClass: 'border-champagne-300/35 hover:border-champagne-300/75',
+    badgeClass: 'bg-champagne-400/15 text-champagne-200 border-champagne-300/35',
+    glowColor: 'rgba(237, 185, 99, 0.22)',
+    video: {
+      id: 'garba-night-saree',
+      title: 'Sahiyar Club Garba Night 💃✨',
+      tag: 'Elegant Shade',
+      caption: 'Watching you glow in your gorgeous teal saree on Garba night.',
+      description:
+        'Out of hundreds of people dancing under the Navratri lights, my eyes only searched for one person — you in that stunning teal saree.',
+      src: '/videos/garba-night-saree.mp4',
+    },
+  },
+  {
+    id: 'sweet',
+    badge: 'Shade 07',
+    title: 'Sweet',
+    subtitle: '1 day the sweetest soul',
+    emoji: '🌸',
+    vibeTag: 'Warm • Kind • Irresistible',
+    description:
+      'Me sweet khavanu bandh kari didhu 6 pn U r the only sweet I would like to eat. In outfits as well as your nature is also sweet... 🌸💖',
+    gradient: 'from-pink-500/20 via-rose-400/15 to-velvet-900/75',
+    ringClass: 'border-pink-300/35 hover:border-pink-300/75',
+    badgeClass: 'bg-pink-400/15 text-pink-200 border-pink-300/35',
+    glowColor: 'rgba(255, 133, 152, 0.25)',
+    video: {
+      id: 'gujarati-chand-smile',
+      title: 'Hasta Mukhde Olya Chand Ne Sharmavo Cho 🌙✨',
+      tag: 'Sweet Shade',
+      caption: 'We are Gujaratis — we say you make the moon shy & look like Rani Radha.',
+      description:
+        'When you smile with all that sweetness in your heart, even the moon feels shy — soft, loving, and truly one of a kind.',
+      src: '/videos/gujarati-chand-smile.mp4',
     },
   },
 ];
@@ -118,33 +196,35 @@ export const HEART_CHAPTERS = [
     id: 'sona-ni-khan',
     eyebrow: 'My Dream Girl',
     title: 'Sona Ni Khan',
-    gujaratiLine: 'મારી સપનાની રાણી — સોનાની ખાણ ✨',
+    gujaratiLine: 'I don’t want gold, I want my Sonni Gudi ✨',
     emoji: '👑',
-    highlight: 'Pure Gold. Rare. Priceless.',
+    highlight: 'Not Gold — Only My Sonni Gudi 💖',
     message:
-      'You are literally my dream girl — my "Sona Ni Khan." In a world full of ordinary things, you are pure gold in human form: warm, rare, precious, and brighter than everything else in my life.',
+      'Everyone talks about "Sona Ni Khan," but honestly? I don’t want gold — I want my Sonni Gudi. Warm, rare, and infinitely more precious to me than any treasure in the world.',
     accent: 'gold',
   },
   {
     id: 'ghar-banava',
     eyebrow: 'What You Truly Mean',
     title: 'Ghar Banava Mate Bani Cho, Ghar Kaam Mate Nai',
-    gujaratiLine: 'ઘર બનાવવા માટે બની છો, ઘર કામ માટે નહીં 🏡❤️',
+    gujaratiLine:
+      'How can I make this hot, sexy, beautiful girl a maid? Badha pchi aa maid ne rakhvanu kese — and I don’t want that, u r just mine! 😘🏡',
     emoji: '🏡',
-    highlight: 'A Home Built With Love, Not Chores',
+    highlight: 'Not For Chores — Only Mine Forever 💖',
     message:
-      'You are not made for household chores — you are made to build a real home full of warmth, laughter, dreams, and togetherness. Wherever you are with me, that place turns into home.',
+      'You are made to build a real home full of warmth, laughter, dreams, and togetherness — never household chores. Wherever you are with me, that place turns into home.',
     accent: 'rose',
   },
   {
     id: 'my-extra',
     eyebrow: 'Every Single Day',
     title: 'U R My EXTRA',
-    gujaratiLine: 'U r more than EXTRA what I have dreamt of 💖',
+    gujaratiLine:
+      'Gatudiiiiiiiiiiiiiiiiiiiiiii, in anything u r just Extraaaaa, more than what i have asked for to Shivji. U r combo package of all the checklist i have made 😘💖',
     emoji: '✨',
     highlight: 'U R EXTRA In All Things',
     message:
-      'U r my EXTRA — u r more than EXTRA what I have dreamt of, and u r EXTRA in all things. EXTRA love from me, today and always. I love u EXTRA.',
+      'U R My EXTRA — in every single way, today and always. EXTRA love from me, I love u extraaaaaaaaaaaaaa muahhhh!',
     extraTraits: [
       'EXTRA hot 🔥',
       'EXTRA sexy 🖤',
@@ -152,7 +232,6 @@ export const HEART_CHAPTERS = [
       'EXTRA cute 🥹',
       'EXTRA love from me ❤️',
       'I love u EXTRA 💖',
-      'U r more than EXTRA what I have dreamt of 👑',
       'U r EXTRA in all things 🌟',
     ],
     accent: 'pink',
@@ -163,20 +242,9 @@ export const HEART_VIDEOS = [
   {
     id: 'gujarati-chand-smile',
     title: 'Hasta Mukhde Olya Chand Ne Sharmavo Cho 🌙✨',
-    tag: 'Gujarati Tribute • 01',
+    tag: 'My Moon • Gujarati Tribute',
     caption: 'We are Gujaratis — we say you make the moon shy & look like Rani Radha.',
-    description:
-      'In Gujarati, a simple compliment is never enough for someone like you. When you smile like this, even the moon feels shy — and in your traditional look, you truly shine like Rani Radha.',
     src: '/videos/gujarati-chand-smile.mp4',
-  },
-  {
-    id: 'nikhil-neha-shayari',
-    title: 'Nikhil & Neha — Sweetest Shayari Keepsake 🥹🤍',
-    tag: 'Special Keepsake • 02',
-    caption: 'Chai mein patti nahi toh peene ka kya maza, saath mein Nikhil nahi toh Neha ko jeene ka kya maza.',
-    description:
-      'One of the purest, cutest real-life moments ever — hearing our names together in those sweet, innocent lines made my whole day. A priceless keepsake made just for us.',
-    src: '/videos/nikhil-neha-shayari.mp4',
   },
 ];
 
@@ -205,60 +273,6 @@ export const BIRTHDAY_NOTES = [
 ];
 
 export const PRELOADED_VIDEOS = [
-  {
-    id: 'black-saree-smile',
-    title: 'Whose Smile Is That? (Full Black Saree) 🖤🔥',
-    caption: 'Hot in full black — little by little you became my extra everything.',
-    description:
-      'The black saree, the mehndi, the bindi, and that heart-melting smile — proof that nobody pulls off full black the way you do.',
-    tag: 'Full Black Edit',
-    src: '/videos/black-saree-smile.mp4',
-  },
-  {
-    id: 'gujarati-chand-smile',
-    title: 'Hasta Mukhde Olya Chand Ne Sharmavo Cho 🌙✨',
-    caption: 'We are Gujaratis — Rani Radha jeva lago cho.',
-    description:
-      'A Gujarati poetic tribute for your smile — because ordinary words can never match how bright you shine in traditional wear and everyday moments.',
-    tag: 'Gujarati Reel',
-    src: '/videos/gujarati-chand-smile.mp4',
-  },
-  {
-    id: 'you-are-very-beautiful',
-    title: 'You Are Very Beautiful, Neha ❤️',
-    caption: 'I love you Neha — pure smile & beauty.',
-    description:
-      'Simple, honest, and straight from the heart — celebrating how effortlessly beautiful and cute you are, with a loud "I love you Neha" at the end.',
-    tag: 'Beautiful Edit',
-    src: '/videos/you-are-very-beautiful.mp4',
-  },
-  {
-    id: 'always-on-my-mind',
-    title: 'Always On My Mind 💭🍅',
-    caption: 'How can I love another person when you are always on my mind?',
-    description:
-      'A fun little edit with the sweetest truth — no matter what I am doing, my Tomato is always the one on my mind.',
-    tag: 'On My Mind',
-    src: '/videos/always-on-my-mind.mp4',
-  },
-  {
-    id: 'everybody-falling-in-love',
-    title: 'Ladies & Gentlemen… Falling In Love ✨',
-    caption: 'Everybody is falling in love — I love you!',
-    description:
-      'High-energy edit celebrating your glowing confidence and smile — my Boss Girl who turns heads everywhere she goes.',
-    tag: 'Boss Girl Reel',
-    src: '/videos/everybody-falling-in-love.mp4',
-  },
-  {
-    id: 'garba-night-saree',
-    title: 'Sahiyar Club Garba Night 💃✨',
-    caption: 'Live Garba memory in your gorgeous teal saree.',
-    description:
-      'A real Garba night memory from Sahiyar Club — the music, the lights, and you looking stunning while enjoying the night.',
-    tag: 'Garba Memory',
-    src: '/videos/garba-night-saree.mp4',
-  },
   {
     id: 'nikhil-neha-shayari',
     title: 'Nikhil & Neha Shayari Keepsake 🥹🤍',
@@ -349,8 +363,6 @@ export const NEHU_CUTU_SPOTLIGHT = {
   id: 'nehu-cutu-portrait',
   badge: 'Purest Cuteness 👑',
   title: 'Little Nehu Cutu 🥰',
-  caption:
-    'I like this the most — those tiny hands on her cheeks, that pearl black dress, and the sweetest smile in the entire universe.',
   src: '/images/nehu-cutu/nehu-cutu-portrait.jpg',
 };
 
@@ -359,14 +371,12 @@ export const NEHU_CUTU_TWINS = [
     id: 'twin-hehehe',
     badge: 'Twin Vibe #1',
     title: 'The Iconic "HEHEHE" Match 😂💖',
-    caption: 'Same exact squinty-eyed "HEHEHE" smile — 1000x cuter when Nehu does it!',
     src: '/images/nehu-cutu/twin-hehehe.jpg',
   },
   {
     id: 'twin-giggle',
     badge: 'Twin Vibe #2',
     title: 'The Shy Giggle Match 🤭✨',
-    caption: 'Hands over mouth, eyes crinkling with joy — literally twins in cuteness.',
     src: '/images/nehu-cutu/twin-giggle.jpg',
   },
 ];
@@ -431,7 +441,7 @@ export const NEHU_CUTU_REACTIONS = [
     title: 'Surprised "Ooh!"',
     emoji: '😮',
     category: 'giggle',
-    caption: 'Big round eyes when she hears exciting birthday gossip!',
+    caption: 'Big round eyes when she hears exciting gossip!',
     animClass: 'anim-nehu-pop',
     src: '/images/nehu-cutu/reaction-surprised-ooh.png',
   },

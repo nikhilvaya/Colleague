@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Crown, Home, Sparkles, MailOpen, Heart } from 'lucide-react';
+import { Crown, Home, Sparkles, MailOpen, Heart, Play, Pause } from 'lucide-react';
 import { HEART_CHAPTERS, HEART_VIDEOS, BIRTHDAY_NOTES } from '../data/birthdayData';
-import { ReelPlayer } from './ReelPlayer';
 
 const ACCENT_STYLES = {
   gold: {
@@ -43,7 +42,19 @@ function HighlightExtra({ text }) {
 
 export function HeartChaptersSection() {
   const [openedNotes, setOpenedNotes] = useState({});
-  const [videoIndex, setVideoIndex] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const videoRef = useRef(null);
+  const moonVideo = HEART_VIDEOS[0];
+
+  const handleTogglePlay = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      el.play().catch(() => {});
+    } else {
+      el.pause();
+    }
+  };
 
   const toggleNote = (id) => {
     setOpenedNotes((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -126,22 +137,52 @@ export function HeartChaptersSection() {
           })}
         </div>
 
-        {/* Placed Gujarati & Keepsake Videos with Play / Next / Previous */}
-        <div className="mb-12">
-          <div className="text-center mb-5">
-            <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
-              Gujarati &amp; Keepsake Tributes 🌙🤍
-            </h3>
-            <p className="text-xs sm:text-sm text-pink-200/70 mt-1">
-              Chand ne sharmavo cho &amp; our sweetest real-life shayari moment
-            </p>
+        {/* Placed My Moon Video (text below video) */}
+        {moonVideo && (
+          <div className="mb-12 max-w-2xl mx-auto">
+            <div className="text-center mb-5">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                My Moon and My Radha 🌙🤍
+              </h3>
+            </div>
+
+            <div className="velvet-card gold-border-glow rounded-3xl p-4 sm:p-6 flex flex-col items-center gap-4">
+              <div className="w-full rounded-2xl overflow-hidden bg-black/90 border border-white/15 shadow-2xl flex items-center justify-center">
+                <video
+                  ref={videoRef}
+                  src={moonVideo.src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
+                  className="w-full max-h-[70svh] sm:max-h-[480px] object-contain bg-black"
+                >
+                  Your browser does not support video playback.
+                </video>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleTogglePlay}
+                className="btn-celebrate px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+              >
+                {isPlaying ? (
+                  <>
+                    <Pause className="w-4 h-4 fill-current" />
+                    <span>Pause Video</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>Play Video</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-          <ReelPlayer
-            videos={HEART_VIDEOS}
-            activeIndex={videoIndex}
-            onChangeIndex={setVideoIndex}
-          />
-        </div>
+        )}
 
         {/* Interactive Birthday Love Notes */}
         <div className="text-center mb-5">

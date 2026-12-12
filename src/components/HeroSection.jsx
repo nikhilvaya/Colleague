@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Cake, Sparkles, Film, ChevronDown, Flame } from 'lucide-react';
+import { Cake, Sparkles, Flame } from 'lucide-react';
 
 export function HeroSection() {
   const [candleBlown, setCandleBlown] = useState(false);
@@ -50,7 +50,7 @@ export function HeroSection() {
 
         <div className="inline-flex items-center gap-2 velvet-pill px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-champagne-200 mb-6">
           <Sparkles className="w-4 h-4 text-champagne-300" />
-          <span>Special Birthday Celebration • For My Favorite Human</span>
+          <span>Special Birthday Celebration • For My Favorite Colleague</span>
         </div>
 
         <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white text-glow-rose leading-[1.08] mb-4">
@@ -61,21 +61,12 @@ export function HeroSection() {
           <span className="inline-block" aria-hidden="true">🍅</span>
         </h1>
 
-        <p className="font-serif-accent italic text-lg sm:text-2xl text-champagne-200/95 mb-5">
-          My Gatudi, My Boss Girl, My Dream Girl — Sona Ni Khan ✨
-        </p>
-
-        <p className="text-sm sm:text-base text-pink-100/80 max-w-2xl mx-auto leading-relaxed mb-8">
-          Today is all about celebrating the girl who makes every ordinary moment feel magical.
-          Because you&apos;re not just special —{' '}
-          <strong className="font-extrabold tracking-wide text-champagne-200">
-            U R MY EXTRA
-          </strong>{' '}
-          in every possible way. 💖
+        <p className="font-serif-accent italic text-lg sm:text-2xl text-champagne-200/95 mb-8">
+          My Gatudi, My Boss Girl, My Dream Girl ✨
         </p>
 
         {/* Interactive Birthday Cake / Candle Moment */}
-        <div className="max-w-md mx-auto mb-8 rounded-3xl bg-black/35 border border-white/10 p-5 sm:p-6">
+        <div className="max-w-md mx-auto rounded-3xl bg-black/35 border border-white/10 p-5 sm:p-6">
           <div className="flex flex-col items-center">
             <motion.div
               animate={{ y: [0, -6, 0] }}
@@ -138,25 +129,6 @@ export function HeroSection() {
               </motion.div>
             )}
           </div>
-        </div>
-
-        {/* Quick Action Links */}
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#nicknames"
-            className="velvet-pill px-5 py-2.5 rounded-full text-sm font-semibold text-pink-100 hover:text-white hover:border-pink-300/50 transition-all flex items-center gap-2"
-          >
-            <span>Start Her Celebration</span>
-            <ChevronDown className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#videos"
-            className="btn-gold px-5 py-2.5 rounded-full text-sm font-bold flex items-center gap-2"
-          >
-            <Film className="w-4 h-4" />
-            <span>Watch All 7 Reels 🎬</span>
-          </a>
         </div>
       </motion.div>
     </section>

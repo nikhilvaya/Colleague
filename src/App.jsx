@@ -7,6 +7,7 @@ import { HeartChaptersSection } from './components/HeartChaptersSection';
 import { VietnamHoardingsSection } from './components/VietnamHoardingsSection';
 import { NehuCutuSection } from './components/NehuCutuSection';
 import { VideoTributeSection } from './components/VideoTributeSection';
+import { NehuGheloSection } from './components/NehuGheloSection';
 
 export function App() {
   return (
@@ -22,18 +23,12 @@ export function App() {
         <VietnamHoardingsSection />
         <NehuCutuSection />
         <VideoTributeSection />
+        <NehuGheloSection />
       </main>
 
       <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center">
-        <p className="font-serif-accent italic text-base text-champagne-200 mb-1">
-          Happy Birthday, My Tomato • Gatudi • Sona Ni Khan 🍅👑
-        </p>
-        <p className="text-xs text-pink-200/60">
-          Ghar banava mate bani cho, ghar kaam mate nai • U R My{' '}
-          <strong className="font-extrabold tracking-wide text-champagne-200">
-            EXTRA
-          </strong>{' '}
-          💖
+        <p className="font-serif-accent italic text-base text-champagne-200">
+          Happy Birthday, Gatudi • My Extra • My Dream Girl 💖👑
         </p>
       </footer>
     </div>

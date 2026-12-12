@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   Heart,
-  Sparkles,
   Download,
   ChevronLeft,
   ChevronRight,
@@ -91,10 +90,10 @@ export function NehuCutuSection() {
             <span>Chapter 05 • My Favorite Section</span>
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white text-glow-rose">
-            Nehu Cutu — I Like This The Most 🥰💖
+            Cutu Nehu — You Are More Cute Than Me 🥰💖
           </h2>
-          <p className="text-pink-100/75 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
-            My absolute favorite corner of this whole page — Little Nehu Cutu, our iconic twin meme matches, and 16 separate animated reaction stickers cut just for you.
+          <p className="text-pink-100/80 text-sm sm:text-base mt-3 max-w-3xl mx-auto leading-relaxed">
+            I want to click real cute pictures of you… some candid cute pics while u do some little dance moves while we talk… some candid pics of u working… and some random pics of u in gussa (I like u in your cute gussa face 😅 — me gussa tujhe manane k liye karta hu, it&apos;s my favourite thing to do — Manani ko Manana 💖).
           </p>
         </div>
 
@@ -135,9 +134,6 @@ export function NehuCutuSection() {
               <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white">
                 {NEHU_CUTU_SPOTLIGHT.title}
               </h3>
-              <p className="text-pink-100/80 text-xs sm:text-sm leading-relaxed mt-1.5">
-                {NEHU_CUTU_SPOTLIGHT.caption}
-              </p>
             </div>
           </motion.div>
 
@@ -173,15 +169,10 @@ export function NehuCutuSection() {
                   </span>
                 </div>
 
-                <div className="mt-3.5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-lg sm:text-xl font-bold text-white">
-                      {twin.title}
-                    </h3>
-                    <p className="text-pink-100/75 text-xs sm:text-sm mt-0.5">
-                      {twin.caption}
-                    </p>
-                  </div>
+                <div className="mt-3.5 px-1">
+                  <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                    {twin.title}
+                  </h3>
                 </div>
               </motion.div>
             ))}
@@ -192,10 +183,6 @@ export function NehuCutuSection() {
         <div className="velvet-card gold-border-glow rounded-[28px] sm:rounded-[32px] p-4 sm:p-7">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-champagne-200 mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-champagne-300" />
-                <span>Animated Sticker Pack • {NEHU_CUTU_REACTIONS.length} Single Cutouts</span>
-              </span>
               <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
                 Cute Reactions &amp; GIFs of Nehu Cutu 🥹✨
               </h3>
@@ -413,9 +400,11 @@ export function NehuCutuSection() {
                     <div className="font-display text-lg sm:text-xl font-bold text-white">
                       {lightboxItem.item.title}
                     </div>
-                    <p className="text-xs sm:text-sm text-pink-100/80 mt-1">
-                      {lightboxItem.item.caption}
-                    </p>
+                    {lightboxItem.item.caption && (
+                      <p className="text-xs sm:text-sm text-pink-100/80 mt-1">
+                        {lightboxItem.item.caption}
+                      </p>
+                    )}
                   </div>
                 </>
               )}

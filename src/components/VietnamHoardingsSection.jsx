@@ -37,7 +37,7 @@ export function VietnamHoardingsSection() {
             <span>Chapter 04 • Celebrity World Tour</span>
           </span>
           <h2 className="font-display text-2xl sm:text-5xl font-extrabold text-white text-glow-rose">
-            World Billboards &amp; Iconic Cafés 🌍✨
+            My Heroine Crush &amp; Renu Silver Model 🌍✨
           </h2>
           <p className="text-pink-100/75 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
             Gattu, I will try my best to have your hoardings up at all of these locations one day! 💖✨
