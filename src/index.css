@@ -203,8 +203,23 @@ body {
   .anim-nehu-wiggle,
   .anim-nehu-squish,
   .anim-nehu-pulse,
-  .anim-nehu-pop {
+  .anim-nehu-pop,
+  .anim-gradient-shimmer {
     animation: none !important;
   }
+}
+
+@keyframes gradientShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.anim-gradient-shimmer {
+  background-size: 200% 200%;
+  animation: gradientShimmer 4.5s ease-in-out infinite;
 }
 

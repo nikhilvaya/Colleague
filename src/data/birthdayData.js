@@ -286,6 +286,22 @@ export const PRELOADED_VIDEOS = [
 
 export const VIETNAM_HOARDINGS = [
   {
+    id: 'danang-dragon-bridge',
+    city: 'Da Nang',
+    spot: 'Han River Promenade • Dragon Bridge',
+    title: 'Da Nang Sunset Promenade 🐉🌅',
+    mobilePosition: 'object-[38%_center]',
+    src: '/images/danang-dragon-bridge.jpg',
+  },
+  {
+    id: 'tokyo-shibuya',
+    city: 'Tokyo',
+    spot: 'Shibuya Crossing • Giant Corner LED',
+    title: 'Shibuya Crossing Mega-Screen 🌃✨',
+    mobilePosition: 'object-center',
+    src: '/images/tokyo-shibuya.jpg',
+  },
+  {
     id: 'nyc-times-square',
     city: 'New York City',
     spot: 'Times Square • Broadway Curved Mega-Screen',
@@ -310,14 +326,6 @@ export const VIETNAM_HOARDINGS = [
     src: '/images/hanoi-cafe-hoarding.jpg',
   },
   {
-    id: 'danang-dragon-bridge',
-    city: 'Da Nang',
-    spot: 'Han River Promenade • Dragon Bridge',
-    title: 'Da Nang Sunset Promenade 🐉🌅',
-    mobilePosition: 'object-[38%_center]',
-    src: '/images/danang-dragon-bridge.jpg',
-  },
-  {
     id: 'hoi-an-lantern-cafe',
     city: 'Hoi An Ancient Town',
     spot: 'Thu Bon Riverside • Lantern Café Square',
@@ -332,14 +340,6 @@ export const VIETNAM_HOARDINGS = [
     title: 'Parisian Café Hoarding 🗼✨',
     mobilePosition: 'object-[60%_center]',
     src: '/images/paris-eiffel-cafe.jpg',
-  },
-  {
-    id: 'tokyo-shibuya',
-    city: 'Tokyo',
-    spot: 'Shibuya Crossing • Giant Corner LED',
-    title: 'Shibuya Crossing Mega-Screen 🌃✨',
-    mobilePosition: 'object-center',
-    src: '/images/tokyo-shibuya.jpg',
   },
   {
     id: 'london-piccadilly',

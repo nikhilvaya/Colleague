@@ -14,8 +14,8 @@ export function LooksTrioSection() {
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-white text-glow-rose">
             Every Shade of You Is Just 🤌
           </h2>
-          <p className="text-pink-100/75 text-sm sm:text-base mt-3 max-w-2xl mx-auto">
-            1 day beautiful, 1 day cute, 1 day simple &amp; classy, 1 day hot &amp; sexy, 1 day boss lady, 1 day elegant, 1 day sweet — and every single one has my whole heart.
+          <p className="text-pink-100/75 text-sm sm:text-base mt-3 max-w-3xl mx-auto leading-relaxed">
+            1 day beautiful, 1 day cute, 1 day simple &amp; classy, 1 day hot &amp; sexy, 1 day boss lady, 1 day elegant, 1 day sweet — and every single one has my whole heart. The kind of perfection and efforts u put to look out of the box is amazing. U give thought to every minor thing u wear everyday... I love it.
           </p>
         </div>
 

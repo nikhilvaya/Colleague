@@ -27,8 +27,11 @@ export function App() {
       </main>
 
       <footer className="relative z-10 border-t border-white/10 py-8 px-4 text-center">
-        <p className="font-serif-accent italic text-base text-champagne-200">
+        <p className="font-serif-accent italic text-base text-champagne-200 mb-1">
           Happy Birthday, Gatudi • My Extra • My Dream Girl 💖👑
+        </p>
+        <p className="font-display text-sm font-bold text-tomato-300 tracking-wide">
+          Muaaahhhhhhhhhhhhhhh 😘💖
         </p>
       </footer>
     </div>
