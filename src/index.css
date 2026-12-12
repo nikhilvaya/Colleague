@@ -114,3 +114,97 @@ body {
   background: rgba(255, 92, 119, 0.65);
 }
 
+/* Cute GIF-like sticker animations for Nehu Cutu reactions */
+@keyframes nehuFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes nehuWiggle {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(-4deg) scale(1.03);
+  }
+  40% {
+    transform: rotate(4deg) scale(1.04);
+  }
+  60% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  80% {
+    transform: rotate(2deg) scale(1.01);
+  }
+}
+
+@keyframes nehuSquish {
+  0%, 100% {
+    transform: scale(1, 1) translateY(0);
+  }
+  30% {
+    transform: scale(1.06, 0.94) translateY(3px);
+  }
+  60% {
+    transform: scale(0.96, 1.05) translateY(-5px);
+  }
+}
+
+@keyframes nehuPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes nehuPop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-8px) scale(1.05) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0) scale(0.98);
+  }
+  75% {
+    transform: translateY(-4px) scale(1.03) rotate(2deg);
+  }
+}
+
+.anim-nehu-float {
+  animation: nehuFloat 3.2s ease-in-out infinite;
+}
+
+.anim-nehu-wiggle {
+  animation: nehuWiggle 2.4s ease-in-out infinite;
+}
+
+.anim-nehu-squish {
+  animation: nehuSquish 2.6s ease-in-out infinite;
+}
+
+.anim-nehu-pulse {
+  animation: nehuPulse 2.2s ease-in-out infinite;
+}
+
+.anim-nehu-pop {
+  animation: nehuPop 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-nehu-float,
+  .anim-nehu-wiggle,
+  .anim-nehu-squish,
+  .anim-nehu-pulse,
+  .anim-nehu-pop {
+    animation: none !important;
+  }
+}
+

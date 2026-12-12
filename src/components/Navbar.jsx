@@ -23,12 +23,12 @@ export function Navbar() {
           <span>My Tomato&apos;s B&apos;Day</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-1.5">
+        <div className="hidden lg:flex items-center gap-1">
           {CELEBRATION_NAV.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold text-pink-100/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1.5"
+              className="px-2.5 py-1.5 rounded-full text-xs font-semibold text-pink-100/80 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-1 whitespace-nowrap"
             >
               <span aria-hidden="true">{item.emoji}</span>
               <span>{item.label}</span>

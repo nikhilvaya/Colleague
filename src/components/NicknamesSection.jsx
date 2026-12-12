@@ -1,16 +1,15 @@
-import { useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { Heart, Sparkles } from 'lucide-react';
 import { GATUDI_SQUISH_REACTIONS, NICKNAME_VIDEOS } from '../data/birthdayData';
 import { ReelPlayer } from './ReelPlayer';
+import { GatudiSquishStage } from './GatudiSquishStage';
 
 export function NicknamesSection() {
   const [squishCount, setSquishCount] = useState(0);
   const [isSquishing, setIsSquishing] = useState(false);
-  const [isPlayingSquish, setIsPlayingSquish] = useState(false);
   const [videoIndex, setVideoIndex] = useState(0);
-  const squishVideoRef = useRef(null);
 
   const reactionText =
     squishCount === 0
@@ -21,17 +20,6 @@ export function NicknamesSection() {
     const next = squishCount + 1;
     setSquishCount(next);
     setIsSquishing(true);
-    setTimeout(() => setIsSquishing(false), 260);
-
-    const videoEl = squishVideoRef.current;
-    if (videoEl) {
-      videoEl.currentTime = 0;
-      videoEl.muted = false;
-      setIsPlayingSquish(true);
-      videoEl.play().catch(() => {
-        setIsPlayingSquish(false);
-      });
-    }
 
     if (next % 5 === 0) {
       confetti({
@@ -42,6 +30,10 @@ export function NicknamesSection() {
       });
     }
   };
+
+  const handleAnimationDone = useCallback(() => {
+    setIsSquishing(false);
+  }, []);
 
   return (
     <section id="nicknames" className="relative z-10 px-4 py-14 sm:py-20">
@@ -105,7 +97,7 @@ export function NicknamesSection() {
             </div>
           </motion.div>
 
-          {/* Card 2: Interactive Gatudi Squishy Cheek Photo -> Plays Squish Video On Tap */}
+          {/* Card 2: Interactive Gatudi Two-Hand Cheek Squish Photo */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -134,61 +126,22 @@ export function NicknamesSection() {
             </div>
 
             <div className="flex flex-col items-center gap-4">
-              <motion.div
-                onClick={handleSquish}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    handleSquish();
-                  }
-                }}
-                animate={
-                  isSquishing
-                    ? { scaleX: 1.07, scaleY: 0.92 }
-                    : { scaleX: 1, scaleY: 1 }
-                }
-                transition={{ type: 'spring', stiffness: 480, damping: 16 }}
-                aria-label="Tap photo to squish Gatudi cheeks"
-                className="relative w-full aspect-video rounded-2xl overflow-hidden border border-pink-300/35 bg-gradient-to-br from-rose-950/80 via-black/90 to-pink-950/70 shadow-[0_12px_35px_rgba(255,92,119,0.25)] cursor-pointer flex items-center justify-center group"
-              >
-                {/* Pre-mounted cheek squish video — plays only when tapped */}
-                <video
-                  ref={squishVideoRef}
-                  src="/videos/gatudi-cheek-squish.mp4"
-                  playsInline
-                  preload="auto"
-                  onEnded={() => setIsPlayingSquish(false)}
-                  className={`w-full h-full object-cover transition-opacity duration-300 ${
-                    isPlayingSquish ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                  }`}
-                />
-
-                {/* Default portrait photo shown when not actively squishing */}
-                {!isPlayingSquish && (
-                  <div className="absolute inset-0 flex items-center justify-center p-3">
-                    <div className="w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-2 border-pink-300/60 shadow-[0_0_32px_rgba(255,92,119,0.45)] group-hover:scale-105 transition-transform duration-300">
-                      <img
-                        src="/images/gatudi-portrait.jpg"
-                        alt="Gatudi portrait"
-                        className="w-full h-full object-cover scale-[1.24]"
-                      />
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+              <GatudiSquishStage
+                squishTrigger={squishCount}
+                onSquish={handleSquish}
+                onAnimationDone={handleAnimationDone}
+              />
 
               <motion.button
                 type="button"
                 onClick={handleSquish}
                 whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.96 }}
+                whileTap={{ scale: 0.94 }}
                 className="btn-celebrate px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-champagne-200" />
                 <span>
-                  {isPlayingSquish
+                  {isSquishing
                     ? 'Squishing Gatudi Cheeks… 🤏🥹'
                     : 'Tap to Squish Gatudi Cheeks 🤏'}
                 </span>

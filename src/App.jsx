@@ -5,6 +5,7 @@ import { NicknamesSection } from './components/NicknamesSection';
 import { LooksTrioSection } from './components/LooksTrioSection';
 import { HeartChaptersSection } from './components/HeartChaptersSection';
 import { VietnamHoardingsSection } from './components/VietnamHoardingsSection';
+import { NehuCutuSection } from './components/NehuCutuSection';
 import { VideoTributeSection } from './components/VideoTributeSection';
 
 export function App() {
@@ -19,6 +20,7 @@ export function App() {
         <LooksTrioSection />
         <HeartChaptersSection />
         <VietnamHoardingsSection />
+        <NehuCutuSection />
         <VideoTributeSection />
       </main>
 
