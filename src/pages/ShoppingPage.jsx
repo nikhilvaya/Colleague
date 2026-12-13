@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import {
   ArrowLeft,
   CheckCircle2,
+  LogOut,
   MessageSquarePlus,
   Minus,
   Plus,
@@ -46,11 +47,10 @@ function StarRow({ rating, size = 'w-4 h-4' }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <Star
           key={star}
-          className={`${size} ${
-            star <= Math.round(rating)
+          className={`${size} ${star <= Math.round(rating)
               ? 'text-amber-400 fill-amber-400'
               : 'text-slate-200 fill-slate-200'
-          }`}
+            }`}
         />
       ))}
     </div>
@@ -83,7 +83,7 @@ function ProductVisual({ product, activeColor, className = '' }) {
   );
 }
 
-export function ShoppingPage({ onNavigate }) {
+export function ShoppingPage({ onNavigate, onLogout }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [sortBy, setSortBy] = useState('featured');
@@ -198,11 +198,11 @@ export function ShoppingPage({ onNavigate }) {
       const avgRating =
         allProductReviews.length > 0
           ? Number(
-              (
-                allProductReviews.reduce((sum, r) => sum + r.rating, 0) /
-                allProductReviews.length
-              ).toFixed(1)
-            )
+            (
+              allProductReviews.reduce((sum, r) => sum + r.rating, 0) /
+              allProductReviews.length
+            ).toFixed(1)
+          )
           : product.rating;
 
       return {
@@ -301,7 +301,7 @@ export function ShoppingPage({ onNavigate }) {
     const targetName = overrideProduct
       ? overrideProduct.name
       : GIRLS_TOPS.find((p) => p.id === targetId)?.name ||
-        'Overall Shopping Experience';
+      'Overall Shopping Experience';
 
     if (!customerName.trim() || !reviewComment.trim()) {
       setSubmitStatus({
@@ -408,7 +408,6 @@ export function ShoppingPage({ onNavigate }) {
           required
           value={customerName}
           onChange={(e) => setCustomerName(e.target.value)}
-          placeholder="e.g. Neha"
           className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-rose-400"
         />
       </div>
@@ -447,11 +446,10 @@ export function ShoppingPage({ onNavigate }) {
               className="p-1 cursor-pointer transition-transform hover:scale-110"
             >
               <Star
-                className={`w-6 h-6 ${
-                  star <= reviewRating
+                className={`w-6 h-6 ${star <= reviewRating
                     ? 'text-amber-400 fill-amber-400'
                     : 'text-slate-300 fill-slate-200'
-                }`}
+                  }`}
               />
             </button>
           ))}
@@ -485,11 +483,10 @@ export function ShoppingPage({ onNavigate }) {
 
       {submitStatus && (
         <div
-          className={`text-xs rounded-xl px-3.5 py-2.5 border flex items-start gap-2 ${
-            submitStatus.ok
+          className={`text-xs rounded-xl px-3.5 py-2.5 border flex items-start gap-2 ${submitStatus.ok
               ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
               : 'bg-rose-50 border-rose-200 text-rose-800'
-          }`}
+            }`}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           <span>{submitStatus.message}</span>
@@ -506,29 +503,45 @@ export function ShoppingPage({ onNavigate }) {
     <div className="min-h-screen bg-gradient-to-b from-white via-rose-50/40 to-slate-50 text-slate-900 flex flex-col">
       {/* Crisp White Sticky Navbar */}
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
-        <nav className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <nav className="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            aria-label="Back to Celebration"
+            className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Celebration</span>
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Back to Celebration</span>
+            <span className="sm:hidden">Back</span>
           </button>
 
-          <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-sm sm:text-base tracking-tight">
-            <span aria-hidden="true">🛍️</span>
-            <span>Bloom &amp; Rose Boutique</span>
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2 min-w-0 text-slate-900 font-display font-bold text-xs sm:text-base tracking-tight">
+            <span className="shrink-0" aria-hidden="true">🛍️</span>
+            <span className="truncate">Bloom &amp; Rose Boutique</span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsBagOpen(true)}
-            className="px-4 py-1.5 rounded-full text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer"
-          >
-            <ShoppingBag className="w-3.5 h-3.5" />
-            <span>Bag ({bagCount})</span>
-          </button>
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsBagOpen(true)}
+              className="px-3 sm:px-4 py-1.5 rounded-full text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white inline-flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
+              <span>Bag ({bagCount})</span>
+            </button>
+
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                aria-label="Logout"
+                className="px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              >
+                <LogOut className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            )}
+          </div>
         </nav>
       </header>
 
@@ -589,11 +602,10 @@ export function ShoppingPage({ onNavigate }) {
                     key={cat}
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                      selectedCategory === cat
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${selectedCategory === cat
                         ? 'bg-slate-900 text-white shadow-sm'
                         : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
+                      }`}
                   >
                     {cat}
                   </button>
@@ -621,7 +633,7 @@ export function ShoppingPage({ onNavigate }) {
                 const discount = Math.round(
                   ((product.originalPrice - product.price) /
                     product.originalPrice) *
-                    100
+                  100
                 );
                 const topReview = product.allReviews[0];
 
@@ -675,11 +687,10 @@ export function ShoppingPage({ onNavigate }) {
                                 }))
                               }
                               style={{ backgroundColor: c }}
-                              className={`w-4 h-4 rounded-full border cursor-pointer transition-transform ${
-                                activeColor === c
+                              className={`w-4 h-4 rounded-full border cursor-pointer transition-transform ${activeColor === c
                                   ? 'border-slate-900 scale-115 ring-2 ring-rose-300'
                                   : 'border-slate-300'
-                              }`}
+                                }`}
                             />
                           ))}
                         </div>
@@ -962,11 +973,10 @@ export function ShoppingPage({ onNavigate }) {
                           key={size}
                           type="button"
                           onClick={() => setActiveSize(size)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${
-                            activeSize === size
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer ${activeSize === size
                               ? 'bg-slate-900 text-white'
                               : 'bg-slate-100 border border-slate-200 text-slate-700 hover:bg-slate-200'
-                          }`}
+                            }`}
                         >
                           {size}
                         </button>
