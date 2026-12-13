@@ -1,8 +1,8 @@
 import confetti from 'canvas-confetti';
-import { PartyPopper } from 'lucide-react';
+import { PartyPopper, ShoppingBag } from 'lucide-react';
 import { CELEBRATION_NAV } from '../data/birthdayData';
 
-export function Navbar() {
+export function Navbar({ onNavigate }) {
   const triggerPartyPop = () => {
     confetti({
       particleCount: 90,
@@ -36,14 +36,30 @@ export function Navbar() {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={triggerPartyPop}
-          className="btn-gold px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
-        >
-          <PartyPopper className="w-3.5 h-3.5" />
-          <span>Celebrate</span>
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="/shopping"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/shopping');
+              }
+            }}
+            className="velvet-pill px-3 py-1.5 rounded-full text-xs font-bold text-pink-100 hover:text-white flex items-center gap-1.5 cursor-pointer"
+          >
+            <ShoppingBag className="w-3.5 h-3.5 text-champagne-300" />
+            <span>Shop</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={triggerPartyPop}
+            className="btn-gold px-3.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+          >
+            <PartyPopper className="w-3.5 h-3.5" />
+            <span>Celebrate</span>
+          </button>
+        </div>
       </nav>
     </header>
   );
