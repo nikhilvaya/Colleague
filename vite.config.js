@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { sendReviewNotificationEmail } from './server/smtpMailer.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REVIEWS_TXT_PATH = path.resolve(__dirname, 'public', 'reviews.txt');
@@ -44,7 +45,7 @@ function formatTimestamp(date = new Date()) {
   )}:${pad(date.getMinutes())}`;
 }
 
-function attachReviewsMiddleware(middlewares) {
+function attachReviewsMiddleware(middlewares, env) {
   middlewares.use('/api/reviews', (req, res, next) => {
     if (req.method === 'GET') {
       try {
@@ -69,7 +70,7 @@ function attachReviewsMiddleware(middlewares) {
         body += chunk;
         if (body.length > 32_768) req.destroy();
       });
-      req.on('end', () => {
+      req.on('end', async () => {
         try {
           const payload = JSON.parse(body || '{}');
           const customerName = sanitizeField(payload.customerName).slice(0, 60);
@@ -106,9 +107,28 @@ function attachReviewsMiddleware(middlewares) {
             fs.appendFileSync(distReviewsPath, line, 'utf8');
           }
 
+          let emailNotification = { sent: false, skipped: true };
+          try {
+            emailNotification = await sendReviewNotificationEmail({ review, env });
+          } catch (mailErr) {
+            console.warn('[SMTP] Review notification failed:', mailErr?.message || mailErr);
+            emailNotification = {
+              sent: false,
+              skipped: false,
+              error: mailErr?.message || 'SMTP send failed',
+            };
+          }
+
           res.statusCode = 201;
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ ok: true, review, persistedToFile: true }));
+          res.end(
+            JSON.stringify({
+              ok: true,
+              review,
+              persistedToFile: true,
+              emailNotification,
+            })
+          );
         } catch (err) {
           res.statusCode = 400;
           res.setHeader('Content-Type', 'application/json');
@@ -122,14 +142,14 @@ function attachReviewsMiddleware(middlewares) {
   });
 }
 
-function shoppingReviewsTxtPlugin() {
+function shoppingReviewsTxtPlugin(env) {
   return {
     name: 'shopping-reviews-txt-plugin',
     configureServer(server) {
-      attachReviewsMiddleware(server.middlewares);
+      attachReviewsMiddleware(server.middlewares, env);
     },
     configurePreviewServer(server) {
-      attachReviewsMiddleware(server.middlewares);
+      attachReviewsMiddleware(server.middlewares, env);
     },
     closeBundle() {
       const distDir = path.resolve(__dirname, 'dist');
@@ -149,7 +169,10 @@ function shoppingReviewsTxtPlugin() {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
-  plugins: [react(), shoppingReviewsTxtPlugin()],
-  base: '/',
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, '');
+  return {
+    plugins: [react(), shoppingReviewsTxtPlugin(env)],
+    base: '/',
+  };
 });
