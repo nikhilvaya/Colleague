@@ -4,7 +4,6 @@ import confetti from 'canvas-confetti';
 import {
   ArrowLeft,
   CheckCircle2,
-  FileText,
   MessageSquarePlus,
   Minus,
   Plus,
@@ -303,7 +302,7 @@ export function ShoppingPage({ onNavigate }) {
         setPersistedToFile(true);
         setSubmitStatus({
           ok: true,
-          message: 'Saved to reviews.txt! Everyone visiting this page can now see your review.',
+          message: 'Thank you! Your review is saved and visible to all customers.',
         });
       } else {
         throw new Error('Server file endpoint unavailable');
@@ -337,8 +336,7 @@ export function ShoppingPage({ onNavigate }) {
       }
       setSubmitStatus({
         ok: true,
-        message:
-          'Review added and saved in this browser! (Run via `npm run dev` / `npm run preview` to write directly to server reviews.txt for all users.)',
+        message: 'Review added and saved in this browser on refresh!',
       });
     } finally {
       setIsSubmitting(false);
@@ -374,7 +372,7 @@ export function ShoppingPage({ onNavigate }) {
 
           <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-sm sm:text-base tracking-tight">
             <span aria-hidden="true">🛍️</span>
-            <span>Gatudii Boutique</span>
+            <span>Bloom &amp; Rose Boutique</span>
           </div>
 
           <button
@@ -400,7 +398,7 @@ export function ShoppingPage({ onNavigate }) {
               Shop Her Favorite Tops 🛍️💖
             </h1>
             <p className="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-7">
-              Browse 10 curated girls’ tops with customer ratings &amp; reviews inside each item — plus add your own review below, saved straight into <code className="px-1.5 py-0.5 rounded bg-slate-100 text-rose-600 font-semibold">reviews.txt</code>.
+              Browse 10 curated girls’ tops with customer ratings &amp; reviews inside each item — and share your own review below.
             </p>
 
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
@@ -615,28 +613,18 @@ export function ShoppingPage({ onNavigate }) {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-rose-600 mb-1">
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Public Customer Feedback • Saved in reviews.txt</span>
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Public Customer Feedback</span>
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-slate-900">
                   Customer Reviews &amp; Ratings ⭐💖
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   {persistedToFile
-                    ? 'Every review submitted below is appended directly to reviews.txt, visible to everyone, and stays saved on refresh.'
-                    : 'Loaded seeded reviews from reviews.txt (static host mode: new reviews also stay saved in this browser on refresh).'}
+                    ? 'Every review submitted below is saved permanently, visible to all customers, and stays on refresh.'
+                    : 'Customer reviews stay saved in your browser on refresh.'}
                 </p>
               </div>
-
-              <a
-                href="/reviews.txt"
-                target="_blank"
-                rel="noreferrer"
-                className="px-4 py-2 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5" />
-                <span>View reviews.txt</span>
-              </a>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -770,7 +758,7 @@ export function ShoppingPage({ onNavigate }) {
                     disabled={isSubmitting}
                     className="w-full py-2.5 rounded-full text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-sm cursor-pointer disabled:opacity-60 transition-colors"
                   >
-                    {isSubmitting ? 'Saving to reviews.txt…' : 'Post Review ⭐'}
+                    {isSubmitting ? 'Posting Review…' : 'Post Review ⭐'}
                   </button>
 
                   {submitStatus && (
@@ -813,7 +801,7 @@ export function ShoppingPage({ onNavigate }) {
 
                 {isLoadingReviews ? (
                   <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-500">
-                    Loading reviews from reviews.txt…
+                    Loading customer reviews…
                   </div>
                 ) : displayedTxtReviews.length === 0 ? (
                   <div className="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center text-sm text-slate-500">
@@ -977,7 +965,7 @@ export function ShoppingPage({ onNavigate }) {
                           )}
                           {r.fromTxt && (
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
-                              Saved in reviews.txt
+                              Verified Customer
                             </span>
                           )}
                         </div>

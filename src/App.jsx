@@ -29,6 +29,11 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  useEffect(() => {
+    document.title =
+      pathname === '/shopping' ? 'Shopping' : 'Happy Birthday Neha 💖🎂';
+  }, [pathname]);
+
   const navigate = useCallback((to) => {
     const next = normalizePath(to);
     if (next !== normalizePath(window.location.pathname)) {

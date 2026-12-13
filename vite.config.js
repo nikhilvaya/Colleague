@@ -137,8 +137,12 @@ function shoppingReviewsTxtPlugin() {
       if (!fs.existsSync(indexHtml)) return;
       const html = fs.readFileSync(indexHtml, 'utf8');
       const shoppingDir = path.join(distDir, 'shopping');
+      const shoppingHtml = html.replace(
+        /<title>[\s\S]*?<\/title>/,
+        '<title>Shopping</title>'
+      );
       fs.mkdirSync(shoppingDir, { recursive: true });
-      fs.writeFileSync(path.join(shoppingDir, 'index.html'), html, 'utf8');
+      fs.writeFileSync(path.join(shoppingDir, 'index.html'), shoppingHtml, 'utf8');
       fs.writeFileSync(path.join(distDir, '404.html'), html, 'utf8');
     },
   };
