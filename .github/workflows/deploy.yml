@@ -36,6 +36,8 @@ jobs:
         run: npm ci
 
       - name: Build project
+        env:
+          VITE_REVIEWS_SCRIPT_URL: ${{ vars.VITE_REVIEWS_SCRIPT_URL }}
         run: npm run build
 
       - name: Upload artifact

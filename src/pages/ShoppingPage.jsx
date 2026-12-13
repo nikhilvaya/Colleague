@@ -20,9 +20,25 @@ import {
   SHOPPING_PERKS,
   parseReviewsTxt,
 } from '../data/shoppingData';
+import { REVIEWS_SCRIPT_URL } from '../config/reviewsConfig';
 import { TopIllustration } from '../components/TopIllustration';
 
-const LOCAL_REVIEWS_FALLBACK_KEY = 'gatudii_shopping_reviews_fallback_v1';
+function mergeReviewLists(...lists) {
+  const seen = new Set();
+  const merged = [];
+  for (const list of lists) {
+    for (const rev of list || []) {
+      if (!rev || !rev.id || seen.has(rev.id)) continue;
+      seen.add(rev.id);
+      merged.push(rev);
+    }
+  }
+  return merged;
+}
+
+const isLocalHost = () =>
+  typeof window !== 'undefined' &&
+  ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
 function StarRow({ rating, size = 'w-4 h-4' }) {
   return (
@@ -98,36 +114,54 @@ export function ShoppingPage({ onNavigate }) {
   const loadReviews = useCallback(async () => {
     setIsLoadingReviews(true);
     try {
-      const res = await fetch('/api/reviews', { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.reviews)) {
-          setTxtReviews(data.reviews);
-          setPersistedToFile(true);
-          return;
+      let baseReviews = [];
+      let scriptReviews = [];
+      let hasWritableTxt = false;
+
+      if (isLocalHost()) {
+        try {
+          const res = await fetch('/api/reviews', { cache: 'no-store' });
+          const contentType = res.headers.get('content-type') || '';
+          if (res.ok && contentType.includes('application/json')) {
+            const data = await res.json();
+            if (Array.isArray(data.reviews)) {
+              baseReviews = data.reviews;
+              hasWritableTxt = true;
+            }
+          }
+        } catch {
+          // Fall back to static reviews.txt below
         }
       }
-      throw new Error('API unavailable');
-    } catch {
-      setPersistedToFile(false);
-      let seeded = [];
-      try {
-        const txtRes = await fetch('/reviews.txt', { cache: 'no-store' });
-        if (txtRes.ok) {
-          seeded = parseReviewsTxt(await txtRes.text());
+
+      if (!hasWritableTxt) {
+        try {
+          const txtRes = await fetch('/reviews.txt', { cache: 'no-store' });
+          if (txtRes.ok) {
+            baseReviews = parseReviewsTxt(await txtRes.text());
+          }
+        } catch {
+          // Ignore static file fetch error
         }
-      } catch {
-        // Ignore fetch errors
       }
-      let localExtras = [];
-      try {
-        localExtras = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_FALLBACK_KEY) || '[]');
-      } catch {
-        localExtras = [];
+
+      if (REVIEWS_SCRIPT_URL) {
+        try {
+          const scriptRes = await fetch(REVIEWS_SCRIPT_URL, { cache: 'no-store' });
+          if (scriptRes.ok) {
+            const scriptData = await scriptRes.json();
+            if (scriptData.ok && Array.isArray(scriptData.reviews)) {
+              scriptReviews = scriptData.reviews;
+              hasWritableTxt = true;
+            }
+          }
+        } catch {
+          // Ignore Apps Script read error and keep static reviews visible
+        }
       }
-      const seen = new Set(seeded.map((r) => r.id));
-      const merged = [...seeded, ...localExtras.filter((r) => !seen.has(r.id))];
-      setTxtReviews(merged);
+
+      setPersistedToFile(hasWritableTxt);
+      setTxtReviews(mergeReviewLists(baseReviews, scriptReviews));
     } finally {
       setIsLoadingReviews(false);
     }
@@ -279,76 +313,75 @@ export function ShoppingPage({ onNavigate }) {
 
     setIsSubmitting(true);
     setSubmitStatus(null);
-    try {
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          customerName: customerName.trim(),
-          productId: targetId,
-          productName: targetName,
-          rating: reviewRating,
-          comment: reviewComment.trim(),
-        }),
-      });
+    const payload = {
+      customerName: customerName.trim(),
+      productId: targetId,
+      productName: targetName,
+      rating: reviewRating,
+      comment: reviewComment.trim(),
+    };
 
-      if (res.ok) {
-        const data = await res.json();
-        if (data.review) {
-          setTxtReviews((prev) => [...prev, data.review]);
-        } else {
-          await loadReviews();
-        }
-        setPersistedToFile(true);
-        setSubmitStatus({
-          ok: true,
-          message: 'Thank you! Your review is saved and visible to all customers.',
+    try {
+      let data = null;
+
+      if (isLocalHost()) {
+        const res = await fetch('/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
         });
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          throw new Error('Local review server is unavailable.');
+        }
+        data = await res.json();
       } else {
-        throw new Error('Server file endpoint unavailable');
+        if (!REVIEWS_SCRIPT_URL) {
+          throw new Error(
+            'Production reviews endpoint is not configured yet (add your Google Apps Script URL).'
+          );
+        }
+        // Use text/plain to avoid CORS OPTIONS preflight on Google Apps Script
+        const scriptRes = await fetch(REVIEWS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        });
+        if (!scriptRes.ok) {
+          throw new Error(`Review service returned status ${scriptRes.status}`);
+        }
+        data = await scriptRes.json();
+        if (!data?.ok) {
+          throw new Error(data?.error || 'Could not save review to reviews.txt');
+        }
       }
-    } catch {
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const fallbackReview = {
-        id: `rev-${Date.now()}`,
-        date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(
-          now.getDate()
-        )} ${pad(now.getHours())}:${pad(now.getMinutes())}`,
-        customerName: customerName.trim(),
-        productId: targetId,
-        productName: targetName,
-        rating: reviewRating,
-        comment: reviewComment.trim(),
-      };
-      setPersistedToFile(false);
-      setTxtReviews((prev) => [...prev, fallbackReview]);
-      try {
-        const prevLocal = JSON.parse(
-          localStorage.getItem(LOCAL_REVIEWS_FALLBACK_KEY) || '[]'
-        );
-        localStorage.setItem(
-          LOCAL_REVIEWS_FALLBACK_KEY,
-          JSON.stringify([...prevLocal, fallbackReview])
-        );
-      } catch {
-        // Ignore storage quota issues
+
+      if (data?.review) {
+        setTxtReviews((prev) => mergeReviewLists(prev, [data.review]));
+      } else {
+        await loadReviews();
       }
-      setSubmitStatus({
-        ok: true,
-        message: 'Review added and saved in this browser on refresh!',
-      });
-    } finally {
-      setIsSubmitting(false);
+      setPersistedToFile(true);
       setCustomerName('');
       setReviewComment('');
       setReviewRating(5);
+      setSubmitStatus({
+        ok: true,
+        message: 'Thank you! Your review is saved and visible to all customers.',
+      });
       confetti({
         particleCount: 45,
         spread: 65,
         origin: { y: 0.72 },
         colors: ['#e11d48', '#f59e0b', '#fb7185'],
       });
+    } catch (err) {
+      setSubmitStatus({
+        ok: false,
+        message: err?.message || 'Unable to save review right now. Please try again.',
+      });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -735,7 +768,7 @@ export function ShoppingPage({ onNavigate }) {
                 <p className="text-xs sm:text-sm text-slate-600 mt-1">
                   {persistedToFile
                     ? 'Every review submitted below is saved permanently, visible to all customers, and stays on refresh.'
-                    : 'Customer reviews stay saved in your browser on refresh.'}
+                    : 'Showing verified reviews. Connect the Apps Script endpoint to enable live review submissions.'}
                 </p>
               </div>
             </div>
