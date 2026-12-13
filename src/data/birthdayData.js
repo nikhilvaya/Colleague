@@ -6,6 +6,7 @@ export const CELEBRATION_NAV = [
   { id: 'vietnam', label: 'Heroine Crush', emoji: '🌍' },
   { id: 'nehu-cutu', label: 'Nehu Cutu', emoji: '🥰' },
   { id: 'videos', label: 'Some Shayri', emoji: '🤍' },
+  { id: 'roles', label: 'All For You', emoji: '🫶' },
   { id: 'nehu-ghelo', label: 'Nehu Ghelo', emoji: '❤️' },
 ];
 
@@ -681,5 +682,80 @@ export const NEHU_CUTU_REACTIONS = [
     caption: 'Poking both puffy cheeks out — certified Tomato mood!',
     animClass: 'anim-nehu-squish',
     src: '/images/nehu-cutu/reaction-finger-poke-pout.png',
+  },
+];
+
+export const MY_ROLES_FOR_YOU = [
+  {
+    id: 'driver',
+    badge: 'Role 01',
+    emoji: '🚗',
+    title: 'Your Personal Driver',
+    caption:
+      'Long drives, late-night ice cream cravings, or office pick-ups — just sit back in the passenger seat, play your favorite songs, and leave every road to me. You just rest your head on my shoulder, and let me hold your hand while driving. It will be a Crazy Drive.',
+    src: '/images/roles/driver.jpg',
+  },
+  {
+    id: 'massager',
+    badge: 'Role 02',
+    emoji: '💆‍♀️',
+    title: 'Your Personal Massager',
+    caption:
+      'Whenever you come home tired after a busy day, my hands are on permanent duty for head massages, shoulder rubs, and zero stress. It’s my dream Gattu — I love that day doing your shoulder massage and leg massage.',
+    src: '/images/roles/massager.jpg',
+  },
+  {
+    id: 'chef',
+    badge: 'Role 03',
+    emoji: '👨‍🍳',
+    title: 'Your Personal Chef',
+    caption:
+      'Don’t worry about cooking — tell me your craving and I’ll happily put on the apron and make something special just to see you smile. Will learn recipes from your mom, and will make you eat by my hands.',
+    src: '/images/roles/chef.jpg',
+  },
+  {
+    id: 'tea-partner',
+    badge: 'Role 04',
+    emoji: '☕',
+    title: 'Your Forever Tea Partner',
+    caption:
+      'My tea partner. This is where we have started our bond. Ofc tea session, late night tea session, some chuglis, some smart talks, and all — I want to do this my whole life.',
+    src: '/images/roles/tea-partner.jpg',
+  },
+  {
+    id: 'shopping-bag',
+    badge: 'Role 05',
+    emoji: '🛍️',
+    title: 'Your Shopping Bag Holder',
+    caption:
+      'Shop till you drop without lifting a finger — I’ll happily carry every single shopping bag behind you and still call you cute in every outfit. I will adore you while shopping with u — just get more time to spend with u.',
+    src: '/images/roles/shopping-bag.jpg',
+  },
+  {
+    id: 'best-friend',
+    badge: 'Role 06',
+    emoji: '🤜🤛',
+    title: 'Your Best Friend',
+    caption:
+      'Your best friend and my SPECIAL friend. The one you can share every silly joke, every midnight thought, and every unfiltered drama with — always on your side, no matter what.',
+    src: '/images/roles/best-friend.jpg',
+  },
+  {
+    id: 'your-human',
+    badge: 'Role 07',
+    emoji: '🤗',
+    title: 'Your Human',
+    caption:
+      'Your safest space, your biggest cheerleader, and the warm hug waiting for you on both your happiest and hardest days.',
+    src: '/images/roles/your-human.jpg',
+  },
+  {
+    id: 'husband',
+    badge: 'Role 08',
+    emoji: '💍',
+    title: 'Your Husband',
+    caption:
+      'Standing by your side with all my heart — ready to love you, pamper you, protect your smile, and build our whole life together.',
+    src: '/images/roles/husband.jpg',
   },
 ];
